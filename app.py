@@ -413,5 +413,14 @@ def clear_closures():
     return jsonify({"ok": True})
 
 
+from flask import make_response
+
+# Statik dosyalar için cache kontrolü (30 gün)
+@app.after_request
+def add_header(response):
+    if 'Cache-Control' not in response.headers and response.mimetype in ["text/css", "image/png", "image/jpeg", "image/webp"]:
+        response.headers['Cache-Control'] = 'public, max-age=2592000'
+    return response
+
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
